@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brunati | Luxury Fragrances</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --black:#0a0a0a;--white:#fefefe;--cream:#f6f3ee;--cream2:#ede9e0;
+  --gold:#b8933f;--gold2:#d4a853;--red:#a8201a;--gray:#8c8c8c;--gray2:#4a4a4a;
+  --border:#dedad3;--border2:#b8b4ac;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.4,0,.2,1);--ease3:cubic-bezier(.34,1.56,.64,1);
+}
+body{font-family:'Manrope',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none}
+a{text-decoration:none;color:inherit}
+button{font-family:'Manrope',sans-serif;cursor:none}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--gold2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:multiply}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid rgba(184,147,63,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s var(--ease),height .4s var(--ease),border-color .3s}
+body:has(button:hover) .cursor-dot,body:has(a:hover) .cursor-dot{width:14px;height:14px;background:var(--black)}
+body:has(button:hover) .cursor-ring,body:has(a:hover) .cursor-ring{width:52px;height:52px;border-color:rgba(0,0,0,.3)}
+
+.navbar{background:var(--black);color:var(--white);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:500;border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(12px)}
+.nav-hamburger{background:none;border:none;color:var(--white);display:flex;flex-direction:column;gap:5px;padding:4px;transition:transform .3s var(--ease)}
+.nav-hamburger:hover{transform:scale(1.1)}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--white);transition:.3s var(--ease);transform-origin:center}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.6rem;letter-spacing:.35em;text-transform:uppercase;cursor:none;user-select:none;transition:letter-spacing .5s var(--ease),opacity .3s;font-weight:400;background:linear-gradient(135deg,#e8c97a 0%,#b8933f 40%,#d4a853 70%,#c9a84c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 20px rgba(212,168,83,.15))}
+.nav-logo:hover{letter-spacing:.45em;opacity:.9}
+.nav-right{display:flex;align-items:center;gap:1.1rem}
+.nav-btn{background:none;border:none;color:var(--white);padding:6px;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .3s var(--ease)}
+.nav-btn:hover{transform:translateY(-2px) scale(1.08)}
+.nav-btn svg{width:20px;height:20px;stroke:var(--white);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cart-badge{position:absolute;top:-4px;right:-5px;background:var(--gold2);color:#fff;border-radius:50%;width:17px;height:17px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:transform .4s var(--ease)}
+.cart-badge.bump{animation:cartBump .45s var(--ease)}
+@keyframes cartBump{0%{transform:scale(1)}40%{transform:scale(1.6)}70%{transform:scale(.85)}100%{transform:scale(1)}}
+
+.hero{position:relative;height:calc(100vh - 62px);min-height:520px;overflow:hidden;background:#0a0a0a}
+.hero-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.4s var(--ease)}
+.hero-slide.active{opacity:1;pointer-events:auto}
+.hs1{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.4)),url('images/hero.jpg.png') center/cover}
+.hs2{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.4)),url('images/hero2.jpg') center/cover}
+.hs3{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.4)),url('images/hero.jpg.png') center/cover}
+.hero-content{position:relative;z-index:2;text-align:center;color:var(--white)}
+.hero-content h1{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,8vw,6rem);line-height:1.02;letter-spacing:.01em;margin-bottom:.9rem;opacity:0;transform:translateY(40px) scale(.98);transition:opacity 1s var(--ease) .2s,transform 1s var(--ease) .2s}
+.hero-slide.active .hero-content h1{opacity:1;transform:none}
+.hero-content .hero-sub{font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) .55s,transform 1s var(--ease) .55s}
+.hero-slide.active .hero-content .hero-sub{opacity:.65;transform:none}
+.hero::after{content:'';position:absolute;inset:0;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");pointer-events:none;opacity:.4}
+.hero-scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:scrollHint 2s ease-in-out infinite}
+@keyframes scrollHint{0%,100%{opacity:.4;transform:translateX(-50%) translateY(0)}50%{opacity:.8;transform:translateX(-50%) translateY(6px)}}
+.hero-scroll-hint span{width:1px;height:36px;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.6))}
+.hero-scroll-hint p{font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:.25em;color:rgba(255,255,255,.5);text-transform:uppercase}
+.hero-dots{position:absolute;bottom:2rem;right:2.5rem;display:flex;flex-direction:column;gap:8px;z-index:10}
+.hero-dot{width:3px;height:22px;border-radius:2px;border:none;background:rgba(255,255,255,.25);transition:height .4s var(--ease),background .4s}
+.hero-dot.active{height:40px;background:var(--gold2)}
+
+.section-pad{padding:5.5rem 2rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:2.6rem;text-align:center;margin-bottom:.5rem;line-height:1.1}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-sub{font-family:'Montserrat',sans-serif;text-align:center;color:var(--gray);font-size:.78rem;line-height:2.1;max-width:520px;margin:0 auto 2.5rem;letter-spacing:.04em}
+
+.filter-tabs{display:flex;justify-content:center;gap:.65rem;margin-bottom:3rem}
+.ftab{padding:.58rem 2rem;border-radius:2rem;border:1.5px solid var(--border2);background:transparent;font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--black);transition:all .35s var(--ease);position:relative;overflow:hidden}
+.ftab::after{content:'';position:absolute;inset:0;background:var(--black);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);z-index:-1}
+.ftab:hover{border-color:var(--black);color:var(--white)}
+.ftab:hover::after{transform:scaleX(1)}
+.ftab.active{background:var(--black);color:var(--white);border-color:var(--black)}
+
+.luxury-section{background:#f7f5f2;padding:5.5rem 7%}
+.coll-outer{max-width:1100px;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:center}
+.coll-row{width:100%;display:grid;grid-template-columns:46% 1fr;gap:4.5rem;align-items:center}
+.coll-img-wrap{background:linear-gradient(135deg,#f0ece4,#e8e2d8);border-radius:28px;height:580px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.6)}
+.coll-img-wrap img{width:68%;height:auto;object-fit:contain;transition:transform .6s var(--ease),filter .4s}
+.coll-img-wrap:hover img{transform:scale(1.06) translateY(-8px);filter:drop-shadow(0 20px 40px rgba(0,0,0,.15))}
+.coll-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--border2);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--black);transition:all .35s var(--ease);z-index:10;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.coll-arrow:hover{background:var(--black);color:var(--white);border-color:var(--black);transform:translateY(-50%) scale(1.1)}
+.coll-arrow.left{left:-24px}
+.coll-arrow.right{right:-24px}
+.coll-info{transition:opacity .4s,transform .4s var(--ease)}
+.coll-badge{font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);margin-bottom:.4rem;letter-spacing:.1em;text-transform:uppercase}
+.coll-badge em{color:var(--red);font-style:normal;font-weight:700}
+.coll-name{font-family:'DM Serif Display',serif;font-size:3.2rem;line-height:1.02;margin-bottom:.8rem}
+.stars-row{display:flex;align-items:center;gap:.5rem;margin-bottom:1.3rem}
+.stars{color:#e8a020;font-size:.95rem;letter-spacing:1px}
+.review-link{font-family:'Montserrat',sans-serif;font-size:.72rem;color:var(--gray);text-decoration:underline}
+.accord-wrap{display:flex;flex-wrap:wrap;gap:.42rem;margin-bottom:1.6rem}
+.atag{border:1px solid var(--border2);padding:.28rem .75rem;font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;border-radius:3px;transition:all .25s}
+.atag:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+.size-row{display:flex;gap:.6rem;margin-bottom:1.6rem}
+.sz-btn{padding:.55rem 1.5rem;border:1.5px solid var(--border2);border-radius:8px;background:var(--white);font-family:'Montserrat',sans-serif;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;transition:all .3s var(--ease);position:relative;overflow:hidden}
+.sz-btn::before{content:'';position:absolute;inset:0;background:var(--black);transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease);z-index:0}
+.sz-btn span{position:relative;z-index:1;transition:color .3s}
+.sz-btn:hover::before,.sz-btn.active::before{transform:scaleY(1)}
+.sz-btn:hover span,.sz-btn.active span{color:var(--white)}
+.sz-btn.active{border-color:var(--black)}
+.add-bar{width:100%;background:var(--black);color:var(--white);border:none;border-radius:14px;padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-family:'Montserrat',sans-serif;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;transition:all .4s var(--ease);position:relative;overflow:hidden}
+.add-bar::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s var(--ease)}
+.add-bar:hover::before{transform:translateX(0)}
+.add-bar:hover{color:var(--black)}
+.add-bar span{position:relative;z-index:1}
+.add-bar .ap{font-family:'DM Serif Display',serif;font-size:1.15rem}
+.add-bar .aop{text-decoration:line-through;opacity:.4;font-size:.78rem;margin-left:.4rem;font-family:'Manrope',sans-serif}
+
+.art-section{background:var(--cream);padding:5rem 2rem}
+.art-scroll{display:flex;gap:1.2rem;overflow-x:auto;padding-bottom:.5rem;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.art-scroll:active{cursor:grabbing}
+.art-scroll::-webkit-scrollbar{display:none}
+.art-card{min-width:205px;height:278px;background:var(--white);border-radius:18px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .5s var(--ease3),box-shadow .45s var(--ease);overflow:hidden;position:relative;cursor:none}
+.art-card::after{content:'Explore';position:absolute;bottom:0;left:0;right:0;background:var(--black);color:var(--white);text-align:center;padding:.7rem;font-family:'Montserrat',sans-serif;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;transform:translateY(100%);transition:transform .4s var(--ease)}
+.art-card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 24px 60px rgba(0,0,0,.12)}
+.art-card:hover::after{transform:translateY(0)}
+.art-card img{width:78%;height:78%;object-fit:contain;transition:transform .5s var(--ease)}
+.art-card:hover img{transform:scale(1.05)}
+
+.trends-section{padding:5rem 0 5rem 2rem;background:var(--white)}
+.trends-scroll{display:flex;gap:1.2rem;padding-right:2rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trends-scroll::-webkit-scrollbar{display:none}
+.trend-card{min-width:218px;border-radius:18px;border:1px solid var(--border);overflow:hidden;flex-shrink:0;background:var(--white);transition:transform .4s var(--ease3),box-shadow .4s var(--ease)}
+.trend-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.trend-video{height:280px;position:relative;cursor:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#111}
+.trend-video img.trend-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform .5s var(--ease)}
+.trend-card:hover .trend-bg-img{transform:scale(1.06)}
+.trend-bottle-wrap{position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
+.trend-bottle-wrap img{width:65px;height:auto;object-fit:contain;transition:transform .4s var(--ease3)}
+.trend-card:hover .trend-bottle-wrap img{transform:translateY(-8px) scale(1.08)}
+.play-btn{position:absolute;width:46px;height:46px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:3;transition:transform .35s var(--ease3),background .3s;backdrop-filter:blur(4px);left:50%;top:50%;transform:translate(-50%,-50%)}
+.trend-video:hover .play-btn{transform:translate(-50%,-50%) scale(1.15);background:var(--white)}
+.trend-footer{padding:.9rem 1rem 1rem}
+.trend-mini{display:flex;gap:.5rem;margin-bottom:.75rem}
+.tmini-img{width:44px;height:44px;background:var(--cream);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease3);overflow:hidden}
+.tmini-img:hover{transform:scale(1.1)}
+.tmini-img img{width:36px;height:36px;object-fit:contain}
+.buy-now{width:100%;background:var(--black);color:var(--white);border:none;border-radius:10px;padding:.68rem;font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;transition:all .4s var(--ease);position:relative;overflow:hidden}
+.buy-now::before{content:'';position:absolute;inset:0;background:var(--gold2);transform:translateX(-101%);transition:transform .45s var(--ease)}
+.buy-now:hover::before{transform:translateX(0)}
+.buy-now:hover{color:var(--black)}
+.buy-now span{position:relative;z-index:1}
+.trends-nav{display:flex;justify-content:flex-end;gap:.6rem;padding:1.25rem 2rem 0}
+.tnav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border2);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .35s var(--ease)}
+.tnav-btn:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+
+.page{transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.page.page-enter{animation:pageEnter .6s var(--ease) forwards}
+@keyframes pageEnter{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+.back-bar{padding:1.1rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem;background:var(--white);position:sticky;top:62px;z-index:100;backdrop-filter:blur(8px)}
+.back-bar button{background:none;border:none;font-family:'Montserrat',sans-serif;font-size:.75rem;color:var(--gray);letter-spacing:.06em;display:flex;align-items:center;gap:.4rem;transition:all .3s var(--ease)}
+.back-bar button:hover{color:var(--black);gap:.7rem}
+.detail-wrap{max-width:1140px;margin:0 auto;padding:3rem 2rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.detail-main-img{background:linear-gradient(135deg,#f0ece4,#e8e2d8);border-radius:24px;height:560px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.6)}
+.detail-main-img img{width:62%;height:auto;object-fit:contain;transition:transform .6s var(--ease),filter .4s}
+.detail-main-img:hover img{transform:translateY(-12px) scale(1.06);filter:drop-shadow(0 24px 48px rgba(0,0,0,.18))}
+.dthumb-row{display:flex;gap:.75rem}
+.dthumb{width:72px;height:72px;background:var(--cream);border-radius:12px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;transition:all .3s var(--ease);overflow:hidden}
+.dthumb img{width:56px;height:56px;object-fit:contain}
+.dthumb.active,.dthumb:hover{border-color:var(--black)}
+.det-crumb{font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);margin-bottom:.5rem;letter-spacing:.1em;text-transform:uppercase}
+.det-crumb span{color:var(--red);margin:0 .25rem}
+.det-name{font-family:'DM Serif Display',serif;font-size:2.8rem;line-height:1.08;margin-bottom:.7rem}
+.det-price-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.25rem}
+.det-price{font-family:'DM Serif Display',serif;font-size:1.65rem}
+.det-old{font-family:'Manrope',sans-serif;font-size:.85rem;color:var(--gray);text-decoration:line-through}
+.det-badge-sale{background:#111;color:#fff;font-family:'Montserrat',sans-serif;font-size:.65rem;padding:.24rem .58rem;border-radius:4px;font-weight:700;letter-spacing:.06em}
+.det-label{font-family:'Montserrat',sans-serif;font-size:.65rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gray);margin:1.25rem 0 .6rem;font-weight:600}
+.pay-opts{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.6rem}
+.pay-opt{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border:1.5px solid var(--border);border-radius:12px;transition:all .35s var(--ease);position:relative;overflow:hidden;cursor:none}
+.pay-opt::before{content:'';position:absolute;inset:0;background:var(--cream);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);z-index:0}
+.pay-opt:hover::before{transform:scaleX(1)}
+.pay-opt.sel{border-color:var(--black)}
+.pay-opt.sel::before{transform:scaleX(1)}
+.pay-opt *{position:relative;z-index:1}
+.pay-opt input{accent-color:var(--black);width:15px;height:15px}
+.pay-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pay-icon.rp{background:#072654}
+.pay-icon.cod{background:#e8f5e9}
+.pname{font-family:'Manrope',sans-serif;font-size:.84rem;font-weight:600;margin-bottom:.1rem}
+.psub{font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);letter-spacing:.04em}
+.rp-label{background:#072654;color:#fff;font-family:'Montserrat',sans-serif;font-size:.56rem;font-weight:700;padding:.1rem .32rem;border-radius:3px;margin-left:.28rem}
+.det-add-btn{width:100%;background:transparent;color:var(--black);border:1.5px solid var(--border2);border-radius:14px;padding:1.1rem 1.5rem;font-family:'Montserrat',sans-serif;font-size:.78rem;letter-spacing:.06em;display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;transition:all .35s var(--ease);text-transform:uppercase}
+.det-add-btn:hover{border-color:var(--black);background:var(--cream)}
+.det-buy-btn{width:100%;background:var(--black);color:var(--white);border:none;border-radius:14px;padding:1.1rem 1.5rem;font-family:'Montserrat',sans-serif;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:1.5rem;transition:all .4s var(--ease);position:relative;overflow:hidden}
+.det-buy-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s var(--ease)}
+.det-buy-btn:hover::before{transform:translateX(0)}
+.det-buy-btn:hover{color:var(--black)}
+.det-buy-btn>span{position:relative;z-index:1}
+.free-tag{background:#e8d06a;color:#4e3200;font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:4px}
+.acc{border-top:1px solid var(--border);margin-top:.5rem}
+.acc-item{border-bottom:1px solid var(--border)}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:.95rem 0;font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:color .25s;cursor:none;background:none;border:none;width:100%;text-align:left}
+.acc-head:hover{color:var(--gray2)}
+.acc-chev{transition:transform .4s var(--ease);font-size:.9rem;color:var(--gray)}
+.acc-head.open .acc-chev{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s var(--ease2)}
+.acc-body.open{max-height:900px}
+.acc-inner{padding:.2rem 0 1.2rem;font-family:'Manrope',sans-serif;font-size:.84rem;color:var(--gray2);line-height:2}
+.acc-inner ul{padding-left:1.2rem}
+.acc-inner li{margin-bottom:.32rem}
+.pyramid-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-top:.5rem}
+.pyr-col{background:var(--cream);border-radius:12px;padding:.85rem .75rem;text-align:center}
+.pyr-col-title{font-family:'Montserrat',sans-serif;font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gray);margin-bottom:.55rem;font-weight:700}
+.pyr-col-items{font-family:'Manrope',sans-serif;font-size:.8rem;color:var(--gray2);line-height:1.9}
+.where-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.4rem}
+.where-item{background:var(--cream);border-radius:8px;padding:.65rem .85rem;font-family:'Manrope',sans-serif;font-size:.8rem;color:var(--gray2);display:flex;align-items:center;gap:.4rem}
+.story-sect{background:var(--cream);padding:4.5rem 2rem}
+.story-inner{max-width:720px;margin:0 auto;text-align:center}
+.story-title{font-family:'DM Serif Display',serif;font-size:2.2rem;margin-bottom:1.5rem}
+.story-imgs-row{display:flex;gap:.9rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap}
+.story-img-box{width:140px;height:140px;border-radius:14px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:2.6rem;transition:transform .5s var(--ease3),box-shadow .4s}
+.story-img-box:hover{transform:scale(1.08) rotate(-3deg);box-shadow:0 12px 36px rgba(0,0,0,.1)}
+.story-text{font-family:'Montserrat',sans-serif;font-size:.84rem;color:var(--gray2);line-height:2.2;font-style:italic;letter-spacing:.02em}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:599;display:none;opacity:0;transition:opacity .4s;backdrop-filter:blur(4px)}
+.cart-overlay.open{display:block;opacity:1}
+.cart-sidebar{position:fixed;top:0;right:-440px;width:410px;height:100vh;background:var(--white);z-index:600;box-shadow:-8px 0 60px rgba(0,0,0,.15);transition:right .55s var(--ease);display:flex;flex-direction:column}
+.cart-sidebar.open{right:0}
+.cart-hd{padding:1.4rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-hd h3{font-family:'DM Serif Display',serif;font-size:1.5rem}
+.cart-close{background:none;border:none;font-size:1.3rem;color:var(--gray);padding:4px;transition:all .3s var(--ease)}
+.cart-close:hover{color:var(--black);transform:rotate(90deg) scale(1.2)}
+.cart-body{flex:1;overflow-y:auto;padding:1.25rem 1.5rem}
+.cart-empty{text-align:center;padding:3rem 0;color:var(--gray)}
+.cart-item-row{display:flex;gap:1rem;padding-bottom:1.25rem;margin-bottom:1.25rem;border-bottom:1px solid var(--border);animation:itemIn .4s var(--ease)}
+@keyframes itemIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.cart-item-img{width:78px;height:78px;background:var(--cream);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.cart-item-img img{width:58px;height:58px;object-fit:contain}
+.cart-item-info{flex:1}
+.ci-name{font-family:'DM Serif Display',serif;font-size:.95rem;margin-bottom:.18rem}
+.ci-size{font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);margin-bottom:.4rem;letter-spacing:.06em}
+.ci-price{font-family:'DM Serif Display',serif;font-size:1rem}
+.ci-remove{background:none;border:none;font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);text-decoration:underline;margin-top:.2rem;transition:color .2s;letter-spacing:.04em}
+.ci-remove:hover{color:var(--red)}
+.cart-ft{padding:1.25rem 1.5rem;border-top:1px solid var(--border)}
+.cart-total-row{display:flex;justify-content:space-between;font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:1rem}
+.cart-checkout-btn{width:100%;background:var(--black);color:var(--white);border:none;border-radius:12px;padding:.95rem;font-family:'Montserrat',sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;transition:all .4s var(--ease);position:relative;overflow:hidden}
+.cart-checkout-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s var(--ease)}
+.cart-checkout-btn:hover::before{transform:translateX(0)}
+.cart-checkout-btn:hover{color:var(--black)}
+.cart-checkout-btn span{position:relative;z-index:1}
+.cart-gift{display:flex;align-items:center;gap:.55rem;background:#fffbe6;border:1px solid #f0c030;border-radius:8px;padding:.65rem .9rem;font-family:'Montserrat',sans-serif;font-size:.74rem;color:#996600;margin-bottom:.9rem}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:700;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.checkout-sheet{background:var(--white);border-radius:24px 24px 0 0;width:100%;max-width:540px;max-height:93vh;overflow-y:auto;animation:sheetUp .5s var(--ease)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-handle{width:42px;height:4px;background:var(--border);border-radius:2px;margin:1rem auto .75rem}
+.sheet-hd{padding:0 1.8rem 1rem;text-align:center}
+.sheet-title{font-family:'DM Serif Display',serif;font-size:1.8rem}
+.sheet-sub{font-family:'Montserrat',sans-serif;font-size:.75rem;color:var(--gray);margin-top:.3rem;line-height:1.7;letter-spacing:.03em}
+.steps-row{display:flex;justify-content:center;gap:.55rem;padding:.25rem 0 1.25rem}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .4s var(--ease)}
+.sdot.active{background:var(--black);transform:scale(1.25)}
+.sdot.done{background:var(--gold2)}
+.sheet-body{padding:0 1.8rem 2rem}
+.form-group{margin-bottom:1rem}
+.form-lbl{display:block;font-family:'Montserrat',sans-serif;font-size:.64rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gray);margin-bottom:.4rem;font-weight:600}
+.form-inp{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:.75rem 1rem;font-family:'Manrope',sans-serif;font-size:.88rem;outline:none;transition:all .3s var(--ease);background:var(--white)}
+.form-inp:focus{border-color:var(--black);background:var(--cream)}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.otp-wrap{display:flex;gap:.6rem;justify-content:center;margin:1.5rem 0}
+.otp-box{width:50px;height:56px;border:1.5px solid var(--border);border-radius:10px;text-align:center;font-family:'DM Serif Display',serif;font-size:1.6rem;outline:none;transition:all .35s var(--ease)}
+.otp-box:focus{border-color:var(--black);transform:scale(1.08);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.otp-box.error{border-color:var(--red)!important;animation:shake .4s var(--ease)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.otp-hint{text-align:center;font-family:'Montserrat',sans-serif;font-size:.75rem;color:var(--gray);margin-bottom:.9rem;letter-spacing:.03em}
+.otp-hint a{color:var(--black);text-decoration:underline;cursor:none}
+.otp-err-msg{font-family:'Montserrat',sans-serif;font-size:.72rem;color:var(--red);text-align:center;min-height:1.1rem;margin-bottom:.6rem;letter-spacing:.03em}
+.prim-btn{width:100%;background:var(--black);color:var(--white);border:none;border-radius:10px;padding:.95rem;font-family:'Montserrat',sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.25rem;transition:all .45s var(--ease);position:relative;overflow:hidden}
+.prim-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s var(--ease)}
+.prim-btn:hover::before{transform:translateX(0)}
+.prim-btn:hover{color:var(--black)}
+.prim-btn span{position:relative;z-index:1}
+.prim-btn:disabled{opacity:.55;pointer-events:none}
+.sec-btn{width:100%;background:transparent;border:1.5px solid var(--border2);border-radius:10px;padding:.88rem;font-family:'Montserrat',sans-serif;font-size:.76rem;color:var(--gray2);letter-spacing:.06em;margin-top:.65rem;transition:all .35s var(--ease)}
+.sec-btn:hover{border-color:var(--black);color:var(--black)}
+.phone-row{display:flex;gap:.6rem}
+.cc-sel{width:96px;border:1.5px solid var(--border);border-radius:10px;padding:.75rem .5rem;font-family:'Manrope',sans-serif;font-size:.85rem;outline:none;flex-shrink:0;background:var(--white);transition:border-color .3s}
+.summ-item{display:flex;justify-content:space-between;padding:.6rem 0;font-family:'Manrope',sans-serif;font-size:.84rem;border-bottom:1px solid var(--border)}
+.summ-total{display:flex;justify-content:space-between;padding:.8rem 0;font-family:'DM Serif Display',serif;font-size:1.05rem}
+.summ-free{color:#1a8c1a;font-family:'Montserrat',sans-serif;font-size:.75rem;font-weight:700}
+.summ-method-box{background:var(--cream);border-radius:10px;padding:.85rem 1rem;font-family:'Manrope',sans-serif;font-size:.82rem;margin:1rem 0;display:flex;align-items:center;gap:.65rem}
+.summ-gift{display:flex;align-items:center;gap:.5rem;background:#fffbe6;border:1px solid #f0c030;border-radius:9px;padding:.65rem .85rem;font-family:'Montserrat',sans-serif;font-size:.76rem;color:#996600;margin-bottom:1rem}
+.place-btn{width:100%;background:var(--black);color:var(--white);border:none;border-radius:12px;padding:1.05rem;font-family:'Montserrat',sans-serif;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.5rem;transition:all .45s var(--ease);position:relative;overflow:hidden}
+.place-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .5s var(--ease)}
+.place-btn:hover::before{transform:translateX(0)}
+.place-btn:hover{color:var(--black)}
+.place-btn span{position:relative;z-index:1}
+
+.rzp-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:800;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.rzp-modal-overlay.open{display:flex;animation:fadeIn .3s}
+.rzp-modal{background:var(--white);border-radius:20px;width:90%;max-width:420px;overflow:hidden;animation:modalPop .4s var(--ease3)}
+@keyframes modalPop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.rzp-header{background:var(--black);padding:1.4rem 1.6rem;display:flex;align-items:center;gap:1rem}
+.rzp-logo{font-family:'DM Serif Display',serif;font-size:1.3rem;letter-spacing:.2em;background:linear-gradient(135deg,#e8c97a,#d4a853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rzp-header p{font-family:'Montserrat',sans-serif;font-size:.7rem;color:rgba(255,255,255,.5);letter-spacing:.06em;margin-top:.1rem}
+.rzp-amount{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--white);margin-left:auto}
+.rzp-body{padding:1.6rem}
+.rzp-methods{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.3rem}
+.rzp-method{display:flex;align-items:center;gap:.8rem;padding:1rem;border:1.5px solid var(--border);border-radius:12px;transition:all .3s var(--ease)}
+.rzp-method.sel{border-color:var(--black);background:var(--cream)}
+.rzp-method input{accent-color:var(--black)}
+.rzp-method-icon{font-size:1.2rem}
+.rzp-method-info{font-family:'Manrope',sans-serif;font-size:.84rem;font-weight:600}
+.rzp-method-sub{font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);letter-spacing:.04em}
+.rzp-pay-btn{width:100%;background:#072654;color:var(--white);border:none;border-radius:10px;padding:1rem;font-family:'Montserrat',sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;transition:all .4s var(--ease);position:relative;overflow:hidden}
+.rzp-pay-btn::before{content:'';position:absolute;inset:0;background:#1a3a7a;transform:translateX(-101%);transition:transform .5s var(--ease)}
+.rzp-pay-btn:hover::before{transform:translateX(0)}
+.rzp-pay-btn span{position:relative;z-index:1}
+.rzp-close{background:none;border:none;color:rgba(255,255,255,.5);font-size:1.2rem;margin-left:.5rem;transition:color .2s;cursor:none}
+.rzp-close:hover{color:var(--white)}
+.rzp-secure{text-align:center;font-family:'Montserrat',sans-serif;font-size:.64rem;color:var(--gray);margin-top:.9rem;letter-spacing:.06em}
+
+.orders-hero{background:var(--black);padding:4rem 2rem;text-align:center;color:var(--white)}
+.orders-hero h1{font-family:'DM Serif Display',serif;font-size:2.8rem;margin-bottom:.5rem}
+.orders-hero p{font-family:'Montserrat',sans-serif;font-size:.72rem;opacity:.55;letter-spacing:.14em;text-transform:uppercase}
+.orders-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.orders-filter{display:flex;gap:.6rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.ofil-btn{padding:.45rem 1.2rem;border-radius:2rem;border:1.5px solid var(--border2);background:transparent;font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;transition:all .3s var(--ease)}
+.ofil-btn.active,.ofil-btn:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+.order-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:1.5rem;transition:box-shadow .4s var(--ease),transform .4s var(--ease);animation:orderIn .5s var(--ease)}
+@keyframes orderIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.order-card:hover{box-shadow:0 14px 48px rgba(0,0,0,.08);transform:translateY(-3px)}
+.order-card-hd{padding:1.25rem 1.5rem;background:var(--cream);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.75rem}
+.order-id{font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.2rem}
+.order-date{font-family:'Manrope',sans-serif;font-size:.84rem;font-weight:600}
+.order-status{display:flex;align-items:center;gap:.4rem;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:700;padding:.32rem .88rem;border-radius:2rem;letter-spacing:.06em;text-transform:uppercase}
+.status-delivered{background:#e8f5e9;color:#1b5e20}
+.status-shipped{background:#e3f2fd;color:#0d47a1}
+.status-processing{background:#fff8e1;color:#e65100}
+.status-cancelled{background:#fce4ec;color:#880e4f}
+.order-card-body{padding:1.25rem 1.5rem}
+.order-items-row{display:flex;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.order-item-chip{display:flex;align-items:center;gap:.65rem;background:var(--cream);border-radius:10px;padding:.6rem .85rem;font-family:'Manrope',sans-serif;font-size:.82rem}
+.order-item-bottle{width:36px;height:48px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.order-item-bottle img{width:32px;height:44px;object-fit:contain}
+.order-item-info .oitn{font-weight:600;font-size:.82rem;margin-bottom:.1rem}
+.order-item-info .oitd{font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);letter-spacing:.04em}
+.order-meta{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:.75rem}
+.order-total-lbl{font-family:'Montserrat',sans-serif;font-size:.66rem;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.15rem}
+.order-total-val{font-family:'DM Serif Display',serif;font-size:1.15rem}
+.order-pay-method{font-family:'Montserrat',sans-serif;font-size:.68rem;color:var(--gray);margin-top:.15rem;letter-spacing:.04em}
+.order-actions{display:flex;gap:.65rem;flex-wrap:wrap}
+.oa-btn{padding:.5rem 1.1rem;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;transition:all .3s var(--ease)}
+.oa-btn.primary{background:var(--black);color:var(--white);border:none}
+.oa-btn.primary:hover{background:var(--gold);color:var(--black)}
+.oa-btn.outline{background:transparent;color:var(--black);border:1.5px solid var(--border2)}
+.oa-btn.outline:hover{border-color:var(--black)}
+.tracking-timeline{margin-top:1.25rem;padding:1.25rem;background:var(--cream);border-radius:12px;display:none}
+.tracking-timeline.open{display:block;animation:orderIn .4s var(--ease)}
+.timeline-title{font-family:'Montserrat',sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gray);margin-bottom:1rem;font-weight:700}
+.timeline-steps{display:flex;position:relative;justify-content:space-between}
+.timeline-steps::before{content:'';position:absolute;top:14px;left:0;right:0;height:2px;background:var(--border2)}
+.timeline-step{display:flex;flex-direction:column;align-items:center;gap:.5rem;position:relative;z-index:1;flex:1}
+.ts-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:all .5s var(--ease)}
+.ts-dot.done{background:var(--black);border-color:var(--black);color:var(--white)}
+.ts-dot.active{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(212,168,83,.25);animation:pulseDot 1.5s infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 4px rgba(212,168,83,.25)}50%{box-shadow:0 0 0 8px rgba(212,168,83,.1)}}
+.ts-label{font-family:'Montserrat',sans-serif;font-size:.64rem;color:var(--gray);text-align:center;line-height:1.4;letter-spacing:.04em}
+.ts-label strong{display:block;font-family:'Manrope',sans-serif;color:var(--black);font-size:.7rem;font-weight:700}
+.ts-date{font-family:'Montserrat',sans-serif;font-size:.6rem;color:var(--gray);text-align:center}
+.orders-empty{text-align:center;padding:5rem 2rem;color:var(--gray)}
+.orders-empty .oe-icon{font-size:4rem;margin-bottom:1rem;display:block}
+.orders-empty h3{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--black);margin-bottom:.5rem}
+.orders-empty p{font-family:'Manrope',sans-serif;font-size:.84rem;line-height:1.9;margin-bottom:1.75rem}
+
+.menu-drawer{position:fixed;inset:0;z-index:800;display:none}
+.menu-drawer.open{display:block}
+.menu-bg{position:absolute;inset:0;background:rgba(0,0,0,.65);animation:fadeIn .3s;backdrop-filter:blur(4px)}
+.menu-panel{position:absolute;top:0;left:-330px;width:300px;height:100%;background:var(--white);transition:left .5s var(--ease);display:flex;flex-direction:column;overflow-y:auto}
+.menu-drawer.open .menu-panel{left:0}
+.menu-panel-hd{padding:1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.menu-panel-hd .logo-drawer{font-family:'DM Serif Display',serif;font-size:1.5rem;letter-spacing:.3em;text-transform:uppercase;background:linear-gradient(135deg,#b8933f,#d4a853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.menu-close{background:none;border:none;font-size:1.4rem;color:var(--gray);transition:transform .3s var(--ease)}
+.menu-close:hover{transform:rotate(90deg)}
+.menu-links{padding:1.5rem}
+.menu-link{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid var(--border);font-family:'Montserrat',sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--black);transition:all .25s}
+.menu-link:hover{color:var(--gold);padding-left:.25rem}
+.menu-link:last-child{border:none}
+
+footer{background:var(--black);color:var(--white);padding:4.5rem 2rem 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;max-width:1140px;margin:0 auto;padding-bottom:3rem;border-bottom:1px solid #1a1a1a}
+.footer-brand-logo{font-family:'DM Serif Display',serif;font-size:1.65rem;letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:1rem;background:linear-gradient(135deg,#e8c97a,#b8933f,#d4a853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-brand p{font-family:'Manrope',sans-serif;font-size:.78rem;color:#777;line-height:2;max-width:240px}
+.footer-col h4{font-family:'Montserrat',sans-serif;font-size:.62rem;text-transform:uppercase;letter-spacing:.18em;color:#555;margin-bottom:1.1rem;font-weight:700}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.65rem}
+.footer-col a{font-family:'Manrope',sans-serif;font-size:.78rem;color:#888;transition:.3s}
+.footer-col a:hover{color:var(--gold2)}
+.footer-bottom{max-width:1140px;margin:.25rem auto 0;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-family:'Montserrat',sans-serif;font-size:.68rem;color:#444;letter-spacing:.08em}
+
+.toast{position:fixed;bottom:2.5rem;left:50%;transform:translateX(-50%) translateY(90px);background:var(--black);color:var(--white);padding:.85rem 1.8rem;border-radius:12px;font-family:'Montserrat',sans-serif;font-size:.76rem;letter-spacing:.05em;z-index:900;opacity:0;transition:all .45s var(--ease);white-space:nowrap;display:flex;align-items:center;gap:.55rem;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:900px){.coll-row{grid-template-columns:1fr;gap:2rem}.coll-img-wrap{height:360px}.detail-wrap{grid-template-columns:1fr;gap:2.5rem}.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}.timeline-steps{flex-direction:column;gap:1rem}.timeline-steps::before,.timeline-steps::after{display:none}.timeline-step{flex-direction:row;justify-content:flex-start;gap:.75rem}.pyramid-grid{grid-template-columns:1fr}.where-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.det-name,.coll-name{font-size:2.1rem}.footer-grid{grid-template-columns:1fr}.inp-row{grid-template-columns:1fr}.section-title{font-size:2rem}.luxury-section{padding:4rem 5%}body{cursor:auto}.cursor-dot,.cursor-ring{display:none}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cur-dot"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<!-- reCAPTCHA anchor — Firebase needs this permanently in DOM, never remove it -->
+<div id="recaptcha-host" style="position:fixed;bottom:0;left:0;z-index:9999;"></div>
+
+<div class="menu-drawer" id="menu-drawer">
+  <div class="menu-bg" onclick="closeMenu()"></div>
+  <div class="menu-panel">
+    <div class="menu-panel-hd"><span class="logo-drawer">Brunati</span><button class="menu-close" onclick="closeMenu()">✕</button></div>
+    <div class="menu-links">
+      <div class="menu-link" onclick="closeMenu();goHome()"><span>Home</span><span>›</span></div>
+      <div class="menu-link" onclick="closeMenu();goHome()"><span>Collections</span><span>›</span></div>
+      <div class="menu-link" onclick="closeMenu();showOrders()"><span>My Orders</span><span>›</span></div>
+      <div class="menu-link"><span>About Brunati</span><span>›</span></div>
+      <div class="menu-link"><span>Ingredients</span><span>›</span></div>
+      <div class="menu-link"><span>Contact</span><span>›</span></div>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div style="display:flex;align-items:center;gap:1rem">
+    <button class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></button>
+  </div>
+  <span class="nav-logo" onclick="goHome()">Brunati</span>
+  <div class="nav-right">
+    <button class="nav-btn" title="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+    <button class="nav-btn" title="My Orders" onclick="showOrders()"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></button>
+    <button class="nav-btn" title="Cart" onclick="toggleCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-badge" id="cart-badge">0</span></button>
+    <button class="nav-btn" title="Account"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+  </div>
+</nav>
+
+<div id="page-home" class="page">
+<section class="hero">
+  <div class="hero-slide active hs1" id="hs0"><div class="hero-content"><p class="hero-sub">Extrait de Parfum · Brunati</p></div></div>
+  <div class="hero-slide hs2" id="hs1"><div class="hero-content"><h1>The Art<br><em style="font-style:italic;color:var(--gold2)">of Scent</em></h1><p class="hero-sub">Luxury fragrances for the modern visionary</p></div></div>
+  <div class="hero-slide hs3" id="hs2"><div class="hero-content"><p class="hero-sub" style="color:rgba(255,255,255,.65)">Dominus Emperor</p></div></div>
+  <div class="hero-scroll-hint"><p>Scroll</p><span></span></div>
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goSlide(0)"></button>
+    <button class="hero-dot" onclick="goSlide(1)"></button>
+    <button class="hero-dot" onclick="goSlide(2)"></button>
+  </div>
+</section>
+<section class="section-pad luxury-section">
+  <h2 class="section-title reveal">Luxury <em>Collections</em></h2>
+  <div class="filter-tabs reveal reveal-delay-1">
+    <button class="ftab active" id="ftab-men" onclick="setFilter('Men',this)">Men</button>
+    <button class="ftab" id="ftab-women" onclick="setFilter('Women',this)">Women</button>
+    <button class="ftab" id="ftab-unisex" onclick="setFilter('Unisex',this)">Unisex</button>
+  </div>
+  <div class="coll-outer reveal reveal-delay-2">
+    <button class="coll-arrow left" onclick="prevProd()">&#8249;</button>
+    <div class="coll-row">
+      <div class="coll-img-wrap" id="coll-img-wrap"><img id="coll-main-img" src="" alt="Perfume"></div>
+      <div class="coll-info" id="coll-info"></div>
+    </div>
+    <button class="coll-arrow right" onclick="nextProd()">&#8250;</button>
+  </div>
+</section>
+<section class="art-section">
+  <h2 class="section-title reveal">The Art of <em>Scent</em></h2>
+  <p class="section-sub reveal reveal-delay-1">Explore a symphony of olfactory notes, meticulously crafted for the modern visionary who demands excellence.</p>
+  <div class="art-scroll" id="art-scroll"></div>
+</section>
+<section class="trends-section">
+  <div style="padding-right:2rem;margin-bottom:2.5rem" class="reveal"><h2 class="section-title" style="text-align:left">Olfactory <em>Trends</em></h2></div>
+  <div class="trends-scroll" id="trends-scroll"></div>
+  <div class="trends-nav">
+    <button class="tnav-btn" onclick="scrollTrends(-1)">&#8249;</button>
+    <button class="tnav-btn" onclick="scrollTrends(1)">&#8250;</button>
+  </div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-logo">Brunati</span><p>Meticulously crafted fragrances for the modern visionary. Every bottle tells a story of luxury, artistry, and olfactory mastery.</p></div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a onclick="setFilter('Men',document.getElementById('ftab-men'));goHome()">Men's Fragrances</a></li><li><a onclick="setFilter('Women',document.getElementById('ftab-women'));goHome()">Women's Fragrances</a></li><li><a onclick="setFilter('Unisex',document.getElementById('ftab-unisex'));goHome()">Unisex</a></li><li><a>Gift Sets</a></li><li><a>New Arrivals</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a onclick="showOrders()">My Orders</a></li><li><a>Track Order</a></li><li><a>Returns & Exchanges</a></li><li><a>FAQ</a></li><li><a>Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Connect</h4><ul><li><a>Instagram</a></li><li><a>WhatsApp</a></li><li><a>YouTube</a></li><li><a>Pinterest</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Brunati. All rights reserved.</span><span>Privacy · Terms</span></div>
+</footer>
+</div>
+
+<div id="page-detail" class="page" style="display:none">
+  <div class="back-bar"><button onclick="goHome()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back to Collections</button></div>
+  <div class="detail-wrap">
+    <div class="detail-img-col"><div class="detail-main-img" id="d-main"></div><div class="dthumb-row" id="d-thumbs"></div></div>
+    <div id="d-info"></div>
+  </div>
+  <section class="story-sect" id="d-story"></section>
+</div>
+
+<div id="page-orders" class="page" style="display:none">
+  <div class="orders-hero"><h1>My Orders</h1><p>Track & manage your Brunati purchases</p></div>
+  <div class="orders-wrap">
+    <div class="orders-filter" id="orders-filter">
+      <button class="ofil-btn active" onclick="filterOrders('all',this)">All Orders</button>
+      <button class="ofil-btn" onclick="filterOrders('delivered',this)">Delivered</button>
+      <button class="ofil-btn" onclick="filterOrders('shipped',this)">Shipped</button>
+      <button class="ofil-btn" onclick="filterOrders('processing',this)">Processing</button>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-hd"><h3>Your Cart</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-ft" id="cart-ft"></div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="handleOvClick(event)">
+  <div class="checkout-sheet" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <div class="sheet-hd">
+      <div class="sheet-title" id="sheet-title">Sign In</div>
+      <div class="sheet-sub" id="sheet-sub">Enter your mobile number to continue</div>
+    </div>
+    <div class="steps-row">
+      <div class="sdot active" id="sd0"></div><div class="sdot" id="sd1"></div>
+      <div class="sdot" id="sd2"></div><div class="sdot" id="sd3"></div>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="rzp-modal-overlay" id="rzp-overlay" onclick="handleRzpOvClick(event)">
+  <div class="rzp-modal" onclick="event.stopPropagation()">
+    <div class="rzp-header">
+      <div><div class="rzp-logo">Brunati</div><p id="rzp-desc">Secure Payment</p></div>
+      <div class="rzp-amount" id="rzp-amount">₹0</div>
+      <button class="rzp-close" onclick="closeRzp()">✕</button>
+    </div>
+    <div class="rzp-body">
+      <div class="rzp-methods">
+        <label class="rzp-method sel" onclick="selectRzpMethod(this)"><input type="radio" name="rzpm" checked><span class="rzp-method-icon">📱</span><div><div class="rzp-method-info">UPI</div><div class="rzp-method-sub">Google Pay · PhonePe · Paytm</div></div></label>
+        <label class="rzp-method" onclick="selectRzpMethod(this)"><input type="radio" name="rzpm"><span class="rzp-method-icon">💳</span><div><div class="rzp-method-info">Credit / Debit Card</div><div class="rzp-method-sub">Visa · Mastercard · RuPay</div></div></label>
+        <label class="rzp-method" onclick="selectRzpMethod(this)"><input type="radio" name="rzpm"><span class="rzp-method-icon">🏦</span><div><div class="rzp-method-info">Net Banking</div><div class="rzp-method-sub">All major banks supported</div></div></label>
+      </div>
+      <button class="rzp-pay-btn" onclick="confirmRzpPayment()"><span id="rzp-btn-text">Pay Now</span></button>
+      <p class="rzp-secure">🔒 Secured by Razorpay · 256-bit SSL</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════════════════
+  FIREBASE — Single module script, all auth logic here.
+  Replace the firebaseConfig values with YOUR project values.
+  Enable Phone Auth in Firebase Console → Authentication.
+  Add 127.0.0.1 and localhost to Authorized Domains.
+  For local testing add a test phone number in Firebase Console.
+══════════════════════════════════════════════════════ -->
+<script type="module">
+import { initializeApp }            from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber }
+                                    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+/* ── YOUR FIREBASE CONFIG ── */
+const firebaseConfig = {
+  apiKey:            "YOUR_API_KEY",
+  authDomain:        "YOUR_AUTH_DOMAIN",
+  projectId:         "YOUR_PROJECT_ID",
+  storageBucket:     "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId:             "YOUR_APP_ID"
+};
+/* ───────────────────────── */
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+auth.languageCode = 'en';
+
+let recapVerifier    = null;
+let confirmResult    = null;
+
+/* ── init / reset reCAPTCHA ──
+   Must destroy & recreate on every send attempt.
+   The anchor div #recaptcha-host must exist in DOM (it does — see top of body). */
+function initRecap() {
+  if (recapVerifier) {
+    try { recapVerifier.clear(); } catch(e) {}
+    recapVerifier = null;
+  }
+  recapVerifier = new RecaptchaVerifier(auth, 'recaptcha-host', {
+    size: 'invisible',
+    callback: () => {},
+    'expired-callback': () => { initRecap(); }
+  });
+}
+
+/* ── SEND OTP (called by UI) ── */
+window.fbSendOTP = async function(fullPhone) {
+  try {
+    initRecap();
+    confirmResult = await signInWithPhoneNumber(auth, fullPhone, recapVerifier);
+    return { success: true };
+  } catch(err) {
+    console.error('[Firebase sendOTP]', err.code, err.message);
+    let msg = 'Could not send OTP. Please try again.';
+    if (err.code === 'auth/invalid-phone-number')   msg = 'Invalid phone number. Use format: +91XXXXXXXXXX';
+    if (err.code === 'auth/too-many-requests')       msg = 'Too many attempts. Please wait a few minutes.';
+    if (err.code === 'auth/quota-exceeded')          msg = 'Daily SMS quota exceeded. Try again tomorrow.';
+    if (err.code === 'auth/captcha-check-failed')    msg = 'reCAPTCHA failed. Refresh the page and retry.';
+    if (err.code === 'auth/network-request-failed')  msg = 'Network error. Check your connection.';
+    if (err.code === 'auth/unauthorized-domain')     msg = 'Domain not authorised in Firebase Console.';
+    if (err.code === 'auth/missing-phone-number')    msg = 'Please enter your phone number.';
+    return { success: false, error: msg };
+  }
+};
+
+/* ── VERIFY OTP (called by UI) ── */
+window.fbVerifyOTP = async function(code) {
+  if (!confirmResult) return { success: false, error: 'Session expired. Please resend OTP.' };
+  try {
+    const result = await confirmResult.confirm(code);
+    return { success: true, user: result.user };
+  } catch(err) {
+    console.error('[Firebase verifyOTP]', err.code, err.message);
+    let msg = 'Incorrect OTP. Please try again.';
+    if (err.code === 'auth/code-expired')                  msg = 'OTP has expired. Please resend.';
+    if (err.code === 'auth/invalid-verification-code')     msg = 'Wrong OTP. Check and try again.';
+    if (err.code === 'auth/missing-verification-code')     msg = 'Please enter the full 6-digit OTP.';
+    return { success: false, error: msg };
+  }
+};
+
+window._fbReady = true;
+window.dispatchEvent(new Event('firebase-ready'));
+console.log('[Brunati] Firebase Auth ready');
+</script>
+
+<script>
+/* ═══ PRODUCT DATA ═══ */
+const P=[
+  {id:1,name:'Dominus Emperor',gender:'Men',img:'images/de.jpg.png',tags:['WARM','SPICY','WOODY','TOBACCO','WHISKEY','OUD','SWEET','AMBER','BALSAMIC','VANILLA','SMOKY'],sizes:['100ml'],prices:{'100ml':1795},old:{'100ml':1995},notesTop:'Black Pepper · Bergamot · Cardamom',notesHeart:'Oud · Leather · Saffron · Rose',notesBase:'Amber · Dark Vanilla · Sandalwood · Musk',where:['🎭 Formal events & galas','💼 Office & boardroom','🌹 Date nights','🍂 Autumn & winter evenings'],keyNote:'Bold oud anchored by black pepper, leather, and dark amber — an opulent oriental signature.',ings:'Alcohol Denat., Parfum (Fragrance), Aqua (Water), Benzyl Benzoate, Citronellol, Coumarin, Linalool. Free from parabens and phthalates. Key raw ingredients: Black Pepper, Oud Wood, Rose Absolute, Amber Resin, Vanilla Planifolia.',story:'Dominus Emperor opens with a bold declaration — black pepper and cardamom announce its presence, before yielding to a rich, commanding heart of oud and leather. The base is a throne of dark amber, smoky vanilla, and warm sandalwood. A fragrance for those who lead.',storyEmojis:['🌶️','🪵','🌹','🟡']},
+  {id:5,name:'Mistea',gender:'Women',img:'images/mistea.jpg.png',tags:['TEA','FRESH','GREEN','FLORAL','POWDERY','LIGHT','MUSKY','WOODY'],sizes:['100ml'],prices:{'100ml':1795},old:{'100ml':1995},notesTop:'Green Tea · Bergamot · Fresh Mint',notesHeart:'White Peony · Violet · Lily of the Valley',notesBase:'White Musk · Sandalwood · White Cedar · Ambrette',where:['☀️ Morning & daytime wear','👔 Office & professional settings','🧘 Yoga & wellness','🌸 Spring & early summer'],keyNote:'Serene green tea and white florals over a clean, soft musk-sandalwood base.',ings:'Alcohol Denat., Parfum (Fragrance), Aqua (Water), Linalool, Citronellol, Geraniol, Coumarin. Free from parabens and phthalates. Key raw ingredients: Green Tea Extract, Bergamot, White Peony Absolute, Violet Leaf, Sandalwood.',story:'Mistea is a moment of stillness in fragrance form. A serene morning tea ritual captured in glass — crisp green tea and bergamot open with dewy freshness. Delicate white petals emerge, luminous and soft.',storyEmojis:['🍵','🍋','🌸','🪵']},
+  {id:4,name:'Midnight Glimmer',gender:'Unisex',img:'images/mg.jpg.png',tags:['COFFEE','VANILLA','WARM','SPICY','WHITE FLORAL','WOODY','SWEET','BALSAMIC','POWDERY'],sizes:['100ml','50ml'],prices:{'100ml':995,'50ml':595},old:{'100ml':1991,'50ml':999},notesTop:'Coffee · Bergamot · Cinnamon · Saffron',notesHeart:'Jasmine · White Rose · Iris · Heliotrope',notesBase:'Vanilla · Sandalwood · Tonka Bean · Musk',where:['🥂 Evening galas & cocktail parties','🌙 Late-night occasions','❄️ Winter evenings','🌹 Date nights'],keyNote:'Rich coffee and spice opening; white floral heart; vanillic gourmand drydown.',ings:'Alcohol Denat., Parfum (Fragrance), Aqua (Water), Benzyl Benzoate, Benzyl Salicylate, Linalool, Coumarin, Eugenol. Free from parabens and phthalates. Key raw ingredients: Coffee Absolute, Cinnamon Bark, Jasmine Sambac, Iris Root, Vanilla Planifolia.',story:'Midnight Glimmer opens with the seductive warmth of coffee and cinnamon. White florals emerge like candlelight against velvet. The base is a lush, intimate blend of vanilla, sandalwood, and tonka bean. For evenings that shimmer.',storyEmojis:['☕','🍂','🌹','🍦']},
+  {id:2,name:'Citrine Dusk',gender:'Unisex',img:'images/cd.jpg.png',tags:['CITRUS','WHITE FLORAL','AMBER','POWDERY','SWEET','ANIMALIC','WOODY','MUSKY'],sizes:['100ml'],prices:{'100ml':1795},old:{'100ml':1995},notesTop:'Bergamot · Green Apple · Lemon',notesHeart:'Plum · Orange Blossom · Cardamom',notesBase:'Ambergris · Musk · Patchouli',where:['🌅 Day-to-night versatile','🌿 Garden parties & events','👔 Professional settings','🌸 Spring & summer'],keyNote:'Golden citrus opening with a powdery floral heart and a deep, sensual amber-musk drydown.',ings:'Alcohol Denat., Parfum (Fragrance), Aqua (Water), Citral, Limonene, Linalool, Coumarin, Citronellol. Free from parabens and phthalates. Key raw ingredients: Bergamot, Green Apple, Orange Blossom Absolute, Ambergris Tincture, Patchouli.',story:'It begins with bergamot, green apple, and lemon — bright and refreshing, like the last golden light of day. As the sun softens, plum, orange blossom, and cardamom emerge. Finally, ambergris, musk, and patchouli settle in — smooth, sensual, and long-lasting.',storyEmojis:['🍊','🍏','🟡','🌿']},
+  {id:3,name:'Brunati Aqua',gender:'Unisex',img:'images/aqua.jpg.png',tags:['AROMATIC','CITRUS','MARINE','FRESH','SPICY','WOODY','SALTY','AMBER','MUSKY'],sizes:['100ml'],prices:{'100ml':1795},old:{'100ml':1995},notesTop:'Marine Accord · Bergamot · Grapefruit',notesHeart:'Lavender · Cardamom · Sea Salt',notesBase:'Amber · Musk · Cedarwood · Vetiver',where:['🏖️ Beach holidays & vacations','💪 Gym & active lifestyle','👕 Casual daily wear','🌤️ Spring & summer mornings'],keyNote:'A fresh aquatic with marine salt and citrus, warmed by aromatic lavender and amber.',ings:'Alcohol Denat., Parfum (Fragrance), Aqua (Water), Limonene, Linalool, Citronellol, Geraniol, Benzyl Salicylate. Free from parabens and phthalates. Key raw ingredients: Marine Accord, Bergamot, Lavender Absolute, Cedarwood, Vetiver.',story:'Brunati Aqua is a breath of ocean air captured in a bottle. Crisp marine notes and citrus burst open like sea spray. Aromatic herbs and gentle spice form a sophisticated heart.',storyEmojis:['🍋','🌊','💜','🪵']}
+];
+
+const ORDERS=[
+  {id:'BRN-2026-0041',date:'18 May 2026',items:[{pid:2,size:'100ml',qty:1},{pid:5,size:'100ml',qty:1}],total:3590,pay:'Secure Online Payment',status:'delivered',trackStep:4,courier:'Blue Dart',trackId:'BD8841234567',steps:[{label:'Order Placed',date:'18 May, 10:22 AM',done:true},{label:'Packed',date:'18 May, 3:48 PM',done:true},{label:'Shipped',date:'19 May, 9:10 AM',done:true},{label:'Delivered',date:'21 May, 1:35 PM',done:true}]},
+  {id:'BRN-2026-0038',date:'12 May 2026',items:[{pid:1,size:'100ml',qty:1}],total:1795,pay:'Cash on Delivery',status:'delivered',trackStep:4,courier:'Delhivery',trackId:'DL9928837461',steps:[{label:'Order Placed',date:'12 May, 6:15 PM',done:true},{label:'Packed',date:'13 May, 11:00 AM',done:true},{label:'Shipped',date:'13 May, 4:30 PM',done:true},{label:'Delivered',date:'16 May, 12:20 PM',done:true}]},
+  {id:'BRN-2026-0052',date:'22 May 2026',items:[{pid:3,size:'100ml',qty:1},{pid:4,size:'50ml',qty:2}],total:2985,pay:'Secure Online Payment',status:'shipped',trackStep:3,courier:'Blue Dart',trackId:'BD9920011882',steps:[{label:'Order Placed',date:'22 May, 8:44 AM',done:true},{label:'Packed',date:'22 May, 3:00 PM',done:true},{label:'Shipped',date:'23 May, 9:30 AM',done:true},{label:'Out for Delivery',date:'Expected 25 May',done:false}]},
+  {id:'BRN-2026-0055',date:'24 May 2026',items:[{pid:4,size:'100ml',qty:1}],total:995,pay:'Cash on Delivery',status:'processing',trackStep:1,courier:'—',trackId:'Pending',steps:[{label:'Order Placed',date:'24 May, 2:10 PM',done:true},{label:'Packing',date:'In progress',done:false},{label:'Shipped',date:'Expected 25 May',done:false},{label:'Delivery',date:'Expected 27 May',done:false}]}
+];
+
+/* ═══ STATE ═══ */
+let cart=[],curFilter='Men',filteredP=[],curPidx=0,curProd=null,selSz={},coStep=0,selPay='razorpay',curOrderFilter='all',rzpAmount=0,rzpPendingItems=null,verifiedPhone=null;
+
+/* ═══ CURSOR ═══ */
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+let mX=0,mY=0,rX=0,rY=0;
+document.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;dot.style.left=mX+'px';dot.style.top=mY+'px';});
+(function ar(){rX+=(mX-rX)*.12;rY+=(mY-rY)*.12;ring.style.left=rX+'px';ring.style.top=rY+'px';requestAnimationFrame(ar);})();
+
+/* ═══ REVEAL ═══ */
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
+function initReveal(){document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));}
+
+/* ═══ HERO ═══ */
+let curSlide=0;
+function goSlide(i){document.querySelectorAll('.hero-slide').forEach((s,j)=>s.classList.toggle('active',j===i));document.querySelectorAll('.hero-dot').forEach((d,j)=>d.classList.toggle('active',j===i));curSlide=i;}
+setInterval(()=>goSlide((curSlide+1)%3),4500);
+
+function setFilter(f,btn){curFilter=f;document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');filteredP=getFiltered();if(!filteredP.length)filteredP=P;curPidx=0;renderColl();}
+function prevProd(){filteredP=getFiltered();if(!filteredP.length)return;curPidx=(curPidx-1+filteredP.length)%filteredP.length;animColl(-1);}
+function nextProd(){filteredP=getFiltered();if(!filteredP.length)return;curPidx=(curPidx+1)%filteredP.length;animColl(1);}
+function animColl(dir){
+  const info=document.getElementById('coll-info'),img=document.getElementById('coll-main-img');
+  info.style.opacity='0';info.style.transform=`translateX(${dir*24}px)`;img.style.opacity='0';img.style.transform='scale(.93)';
+  setTimeout(()=>{renderColl();info.style.transition='opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)';img.style.transition='opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)';info.style.opacity='1';info.style.transform='none';img.style.opacity='1';img.style.transform='none';},200);
+}
+function renderColl(){
+  filteredP=getFiltered();if(!filteredP.length)filteredP=P;if(curPidx>=filteredP.length)curPidx=0;
+  const p=filteredP[curPidx],sz=selSz[p.id]||p.sizes[0];
+  const imgEl=document.getElementById('coll-main-img');imgEl.src=p.img;imgEl.alt=p.name;
+  document.getElementById('coll-info').innerHTML=`<div class="coll-badge"><em>✦</em>&nbsp;${p.gender}</div><div class="coll-name">${p.name}</div><div class="stars-row"><span class="stars">★★★★★</span><span class="review-link">16 reviews</span></div><div class="accord-wrap">${p.tags.map(t=>`<span class="atag">${t}</span>`).join('')}</div><div class="size-row" id="csz">${p.sizes.map(s=>`<button class="sz-btn${s===sz?' active':''}" onclick="cSz('${s}',${p.id})"><span>${s}</span></button>`).join('')}</div><button class="add-bar" onclick="addCart(${p.id},'${sz}')"><span>Add to Cart</span><span><span class="ap">₹${p.prices[sz].toLocaleString('en-IN')}</span><span class="aop">₹${p.old[sz].toLocaleString('en-IN')}</span></span></button>`;
+}
+function cSz(sz,id){selSz[id]=sz;renderColl();}
+
+/* ART SCROLL */
+function renderArt(){
+  document.getElementById('art-scroll').innerHTML=P.map(p=>`<div class="art-card" onclick="showDetail(${p.id})"><img src="${p.img}" alt="${p.name}"></div>`).join('');
+  const el=document.getElementById('art-scroll');let dn=false,sx,sl;
+  el.addEventListener('mousedown',e=>{dn=true;sx=e.pageX-el.offsetLeft;sl=el.scrollLeft;});
+  el.addEventListener('mouseleave',()=>dn=false);el.addEventListener('mouseup',()=>dn=false);
+  el.addEventListener('mousemove',e=>{if(!dn)return;e.preventDefault();el.scrollLeft=sl-(e.pageX-el.offsetLeft-sx)*1.5;});
+}renderArt();
+
+/* TRENDS */
+const TBG=['images/hero.jpg.png','images/hero2.jpg','images/hero3.jpg','images/hero2.jpg','images/hero3.jpg'];
+function renderTrends(){document.getElementById('trends-scroll').innerHTML=P.map((p,i)=>`<div class="trend-card"><div class="trend-video"><img class="trend-bg-img" src="${TBG[i]}" alt="" onerror="this.style.display='none'"><div class="trend-bottle-wrap"><img src="${p.img}" alt="${p.name}" style="width:70px;height:auto;object-fit:contain;position:relative;z-index:2"></div><div class="play-btn">▶</div></div><div class="trend-footer"><div class="trend-mini"><div class="tmini-img" onclick="showDetail(${p.id})"><img src="${p.img}" alt="${p.name}"></div></div><button class="buy-now" onclick="showDetail(${p.id})"><span>Buy Now</span></button></div></div>`).join('');}
+renderTrends();
+function scrollTrends(d){document.getElementById('trends-scroll').scrollBy({left:d*250,behavior:'smooth'});}
+
+/* PAGES */
+function showPage(id){['page-home','page-detail','page-orders'].forEach(pid=>{const el=document.getElementById(pid);if(pid===id){el.style.display='block';el.classList.add('page-enter');setTimeout(()=>{el.classList.remove('page-enter');initReveal();},650);}else el.style.display='none';});window.scrollTo({top:0,behavior:'smooth'});}
+function goHome(){showPage('page-home');}
+
+/* PRODUCT DETAIL */
+function showDetail(id){
+  curProd=P.find(p=>p.id===id)||P[0];const p=curProd,sz=selSz[p.id]||p.sizes[0];
+  document.getElementById('d-main').innerHTML=`<img src="${p.img}" alt="${p.name}" style="width:60%;height:auto;object-fit:contain">`;
+  document.getElementById('d-thumbs').innerHTML=`<div class="dthumb active"><img src="${p.img}" alt="${p.name}"></div><div class="dthumb"><img src="${p.img}" alt="${p.name}" style="filter:saturate(.3) brightness(1.3)"></div>`;
+  const pc=p.prices[sz],po=p.old[sz],dp=Math.round((1-pc/po)*100);
+  document.getElementById('d-info').innerHTML=`<div class="det-crumb">${p.gender}<span>•</span>Extrait de Parfum</div><div class="det-name">${p.name}</div><div class="stars-row"><span class="stars">★★★★★</span><span class="review-link" style="margin-left:.5rem">16 reviews</span></div><div class="det-price-row"><span class="det-price" id="dp">₹${pc.toLocaleString('en-IN')}</span><span class="det-old" id="do">₹${po.toLocaleString('en-IN')}</span><span class="det-badge-sale">${dp}% OFF</span></div><div class="det-label">Select Size</div><div class="size-row" id="dsz">${p.sizes.map(s=>`<button class="sz-btn${s===sz?' active':''}" onclick="dSz('${s}')"><span>${s}</span></button>`).join('')}</div><div class="det-label">Payment Method</div><div class="pay-opts"><label class="pay-opt sel" id="por" onclick="sPay('razorpay',this)"><input type="radio" name="pm" value="razorpay" checked><div class="pay-icon rp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><div class="pname">Secure Online Payment<span class="rp-label">Razorpay</span></div><div class="psub">UPI · Cards · NetBanking · Wallets</div></div></label><label class="pay-opt" id="poc" onclick="sPay('cod',this)"><input type="radio" name="pm" value="cod"><div class="pay-icon cod"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="pname">Cash on Delivery</div><div class="psub">Pay when your order arrives</div></div></label></div><button class="det-add-btn" onclick="addCart(${p.id},'${sz}')"><span>Add to Cart — <b id="dabp">₹${pc.toLocaleString('en-IN')}</b></span><span style="text-decoration:line-through;opacity:.4;font-size:.78rem" id="dabo">₹${po.toLocaleString('en-IN')}</span></button><button class="det-buy-btn" onclick="buyNow(${p.id})"><span>Buy Now</span><span class="free-tag">FREE Gift</span><span>Included</span></button><div class="acc">${acc('Main Accords',`<div class="accord-wrap">${p.tags.map(t=>`<span class="atag">${t}</span>`).join('')}</div>`)}${acc('Perfume Pyramid',`<div class="pyramid-grid"><div class="pyr-col"><div class="pyr-col-title">🌿 Top Notes</div><div class="pyr-col-items">${p.notesTop}</div></div><div class="pyr-col"><div class="pyr-col-title">🌸 Heart Notes</div><div class="pyr-col-items">${p.notesHeart}</div></div><div class="pyr-col"><div class="pyr-col-title">🪵 Base Notes</div><div class="pyr-col-items">${p.notesBase}</div></div></div>`)}${acc('Where to Wear',`<div class="where-grid">${p.where.map(w=>`<div class="where-item">${w}</div>`).join('')}</div>`)}${acc('Key Notes',`<p style="font-size:.88rem;line-height:1.9;padding:.3rem 0">${p.keyNote}</p>`)}${acc('Ingredients',`<p>${p.ings}</p>`)}${acc('Shipping',`<ul><li>Free delivery on orders above ₹999</li><li>Standard delivery: 3–5 business days</li><li>Express delivery available at checkout</li><li>Ships pan-India via Blue Dart &amp; Delhivery</li><li>SMS + email tracking sent on dispatch</li></ul>`)}${acc('Returns &amp; Exchanges',`<ul><li>7-day return policy for unopened products</li><li>Damaged items replaced within 48 hours</li><li>No exchanges once seal is broken</li><li>WhatsApp: +91-98765-43210</li><li>Refunds within 5–7 business days</li></ul>`)}</div>`;
+  document.getElementById('d-story').innerHTML=`<div class="story-inner"><h2 class="story-title">The Story</h2><div class="story-imgs-row">${p.storyEmojis.map(e=>`<div class="story-img-box">${e}</div>`).join('')}</div><p class="story-text">${p.story}</p></div>`;
+  showPage('page-detail');
+}
+function acc(t,c){return `<div class="acc-item"><button class="acc-head" onclick="tAcc(this)">${t}<span class="acc-chev">⌄</span></button><div class="acc-body"><div class="acc-inner">${c}</div></div></div>`;}
+function tAcc(el){const b=el.nextElementSibling;el.classList.toggle('open',b.classList.toggle('open'));}
+function dSz(sz){const p=curProd;selSz[p.id]=sz;document.querySelectorAll('#dsz .sz-btn').forEach(b=>b.classList.toggle('active',b.querySelector('span').textContent===sz));document.getElementById('dp').textContent=`₹${p.prices[sz].toLocaleString('en-IN')}`;document.getElementById('do').textContent=`₹${p.old[sz].toLocaleString('en-IN')}`;document.getElementById('dabp').textContent=`₹${p.prices[sz].toLocaleString('en-IN')}`;document.getElementById('dabo').textContent=`₹${p.old[sz].toLocaleString('en-IN')}`;}
+function sPay(v,el){selPay=v;document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');el.querySelector('input[type=radio]').checked=true;}
+
+/* BUY NOW */
+function buyNow(id){
+  const p=P.find(x=>x.id===id)||curProd||P[0],sz=selSz[p.id]||p.sizes[0],amt=p.prices[sz];
+  if(selPay==='razorpay'){openRzp(amt,`${p.name} (${sz})`,[{pid:p.id,size:sz,qty:1}]);}
+  else{rzpPendingItems=[{pid:p.id,size:sz,qty:1,p,key:`${p.id}-${sz}`}];openCO_direct(2);}
+}
+
+/* RAZORPAY SIMULATION */
+function openRzp(amount,desc,items){rzpAmount=amount;rzpPendingItems=items;document.getElementById('rzp-amount').textContent=`₹${amount.toLocaleString('en-IN')}`;document.getElementById('rzp-desc').textContent=desc||'Luxury Fragrance Purchase';document.getElementById('rzp-btn-text').textContent=`Pay ₹${amount.toLocaleString('en-IN')}`;document.getElementById('rzp-overlay').classList.add('open');}
+function closeRzp(){document.getElementById('rzp-overlay').classList.remove('open');}
+function handleRzpOvClick(e){if(e.target===document.getElementById('rzp-overlay'))closeRzp();}
+function selectRzpMethod(el){document.querySelectorAll('.rzp-method').forEach(m=>m.classList.remove('sel'));el.classList.add('sel');el.querySelector('input').checked=true;}
+function confirmRzpPayment(){
+  const btn=document.querySelector('.rzp-pay-btn'),sp=document.getElementById('rzp-btn-text');
+  sp.textContent='Processing...';btn.style.opacity='.65';btn.style.pointerEvents='none';
+  setTimeout(()=>{btn.style.opacity='1';btn.style.pointerEvents='auto';closeRzp();showToast('Payment successful! 🎉');
+    const items=rzpPendingItems||(cart.length?cart.map(c=>({pid:c.p.id,size:c.sz,qty:c.qty})):[{pid:P[0].id,size:P[0].sizes[0],qty:1}]);
+    placeOrderDirect(items,rzpAmount,'Secure Online Payment (Razorpay)');
+  },1800);
+}
+
+/* CART */
+function addCart(id,sz){const p=P.find(x=>x.id===id);if(!p)return;const key=`${id}-${sz}`,ex=cart.find(c=>c.key===key);if(ex)ex.qty++;else cart.push({key,p,sz,qty:1});updBadge();const b=document.getElementById('cart-badge');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');showToast(`${p.name} added to cart!`);}
+function updBadge(){document.getElementById('cart-badge').textContent=cart.reduce((s,c)=>s+c.qty,0);}
+function toggleCart(){const s=document.getElementById('cart-sidebar'),o=document.getElementById('cart-overlay'),open=!s.classList.contains('open');s.classList.toggle('open',open);o.classList.toggle('open',open);if(open)renderCart();}
+function renderCart(){
+  const body=document.getElementById('cart-body'),ft=document.getElementById('cart-ft');
+  if(!cart.length){body.innerHTML=`<div class="cart-empty"><div style="font-size:3rem">🛒</div><p style="margin-top:.75rem;font-family:'DM Serif Display',serif;font-size:1.1rem">Your cart is empty</p><p style="margin-top:.3rem;font-family:'Montserrat',sans-serif;font-size:.74rem;letter-spacing:.06em">Explore our luxury collections</p></div>`;ft.innerHTML='';return;}
+  let total=0;
+  body.innerHTML=cart.map(item=>{const price=item.p.prices[item.sz]*item.qty;total+=price;return `<div class="cart-item-row"><div class="cart-item-img"><img src="${item.p.img}" alt="${item.p.name}"></div><div class="cart-item-info"><div class="ci-name">${item.p.name}</div><div class="ci-size">${item.sz} · Extrait de Parfum${item.qty>1?` · ×${item.qty}`:''}</div><div class="ci-price">₹${price.toLocaleString('en-IN')}</div><button class="ci-remove" onclick="rmCart('${item.key}')">Remove</button></div></div>`;}).join('');
+  ft.innerHTML=`<div class="cart-gift">🎁 <span><b>Free gift</b> included with every order!</span></div><div class="cart-total-row"><span>Total</span><span>₹${total.toLocaleString('en-IN')}</span></div><button class="cart-checkout-btn" onclick="toggleCart();openCO()"><span>Proceed to Checkout</span></button>`;
+}
+function rmCart(key){cart=cart.filter(c=>c.key!==key);updBadge();renderCart();}
+
+/* CHECKOUT — 4-STEP WITH FIREBASE OTP */
+function openCO(){coStep=0;document.getElementById('modal-overlay').classList.add('open');renderCO();}
+function openCO_direct(step){coStep=step;document.getElementById('modal-overlay').classList.add('open');renderCO();}
+function handleOvClick(e){if(e.target===document.getElementById('modal-overlay'))document.getElementById('modal-overlay').classList.remove('open');}
+const CO_TITLES=['Sign In','Verify OTP','Delivery Address','Order Summary'];
+const CO_SUBS=['Enter your mobile number to continue','Enter the 6-digit OTP sent to your phone','Where should we deliver your order?','Review and confirm your order'];
+
+function renderCO(){
+  document.getElementById('sheet-title').textContent=CO_TITLES[coStep]||'Done';
+  document.getElementById('sheet-sub').textContent=CO_SUBS[coStep]||'';
+  for(let i=0;i<4;i++){const d=document.getElementById('sd'+i);d.className='sdot'+(i<coStep?' done':i===coStep?' active':'');}
+  const b=document.getElementById('sheet-body');
+
+  if(coStep===0){
+    b.innerHTML=`
+      <div class="form-group">
+        <label class="form-lbl">Mobile Number</label>
+        <div class="phone-row">
+          <select class="cc-sel" id="co-cc">
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+65">🇸🇬 +65</option>
+          </select>
+          <input class="form-inp" id="co-phone" style="flex:1" type="tel" inputmode="numeric"
+            placeholder="Enter mobile number" maxlength="13"
+            onkeydown="if(event.key==='Enter')coSendOTP()">
+        </div>
+      </div>
+      <p style="font-family:'Montserrat',sans-serif;font-size:.72rem;color:var(--gray);margin-bottom:1rem;line-height:1.8">By continuing, you agree to our Terms &amp; Privacy Policy.</p>
+      <div class="otp-err-msg" id="co-err"></div>
+      <button class="prim-btn" id="co-send-btn" onclick="coSendOTP()"><span id="co-send-lbl">Send OTP →</span></button>`;
+    setTimeout(()=>{const el=document.getElementById('co-phone');if(el)el.focus();},150);
+
+  } else if(coStep===1){
+    b.innerHTML=`
+      <p class="otp-hint" style="margin-top:.5rem">OTP sent to <b>${verifiedPhone||'your number'}</b></p>
+      <div class="otp-wrap">${[0,1,2,3,4,5].map(i=>`<input class="otp-box" id="ob${i}" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" onkeyup="coOtpKey(event,${i})" onpaste="coOtpPaste(event,${i})">`).join('')}</div>
+      <div class="otp-err-msg" id="co-err"></div>
+      <p class="otp-hint">Didn't receive? <a onclick="coResendOTP()">Resend OTP</a></p>
+      <button class="prim-btn" id="co-verify-btn" onclick="coVerifyOTP()"><span id="co-verify-lbl">Verify &amp; Continue →</span></button>
+      <button class="sec-btn" onclick="goCO(0)">← Change Number</button>`;
+    setTimeout(()=>{const f=document.getElementById('ob0');if(f)f.focus();},150);
+
+  } else if(coStep===2){
+    b.innerHTML=`
+      <div class="inp-row">
+        <div class="form-group"><label class="form-lbl">First Name</label><input class="form-inp" id="addr-fn" placeholder="Rahul"></div>
+        <div class="form-group"><label class="form-lbl">Last Name</label><input class="form-inp" id="addr-ln" placeholder="Sharma"></div>
+      </div>
+      <div class="form-group"><label class="form-lbl">Address Line 1</label><input class="form-inp" id="addr-a1" placeholder="Flat / House No., Building Name"></div>
+      <div class="form-group"><label class="form-lbl">Address Line 2</label><input class="form-inp" id="addr-a2" placeholder="Street, Area, Locality (optional)"></div>
+      <div class="inp-row">
+        <div class="form-group"><label class="form-lbl">City</label><input class="form-inp" id="addr-city" placeholder="Mumbai"></div>
+        <div class="form-group"><label class="form-lbl">Pincode</label><input class="form-inp" id="addr-pin" placeholder="400001" maxlength="6" inputmode="numeric"></div>
+      </div>
+      <div class="inp-row">
+        <div class="form-group"><label class="form-lbl">State</label>
+          <select class="form-inp" id="addr-state"><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Tamil Nadu</option><option>Gujarat</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>West Bengal</option><option>Telangana</option></select>
+        </div>
+        <div class="form-group"><label class="form-lbl">Alternate Phone</label><input class="form-inp" id="addr-ph" placeholder="+91 XXXXX XXXXX"></div>
+      </div>
+      <div class="otp-err-msg" id="co-err"></div>
+      <button class="prim-btn" onclick="coSubmitAddress()"><span>Continue to Summary →</span></button>
+      <button class="sec-btn" onclick="goCO(1)">← Back</button>`;
+
+  } else if(coStep===3){
+    const items=rzpPendingItems&&rzpPendingItems[0]?.p?rzpPendingItems:(cart.length?cart:[{p:curProd||P[0],sz:(curProd||P[0]).sizes[0],qty:1,key:'t'}]);
+    let sub=0;
+    const rows=items.map(item=>{const pr=item.p.prices[item.sz]*item.qty;sub+=pr;return `<div class="summ-item"><span>${item.p.name} (${item.sz})${item.qty>1?` x${item.qty}`:''}</span><span>₹${pr.toLocaleString('en-IN')}</span></div>`;}).join('');
+    const pi=selPay==='cod'?'💵':'🔒',pl=selPay==='cod'?'Cash on Delivery':'Secure Online Payment';
+    b.innerHTML=`${rows}<div class="summ-item"><span>Shipping</span><span class="summ-free">FREE ✓</span></div><div class="summ-total"><span>Total Payable</span><span>₹${sub.toLocaleString('en-IN')}</span></div><div class="summ-gift">🎁 <span><b>Free gift</b> included!</span></div><div class="summ-method-box">${pi} <div><div style="font-weight:600;font-size:.86rem;font-family:'Manrope',sans-serif">${pl}</div><div style="font-family:'Montserrat',sans-serif;font-size:.72rem;color:var(--gray)">Standard delivery · 3–5 business days</div></div></div><button class="place-btn" onclick="finalizeOrder(${sub})"><span>Place Order →</span></button><button class="sec-btn" onclick="goCO(2)">← Edit Address</button>`;
+  }
+}
+function goCO(s){coStep=s;renderCO();}
+
+/* helpers */
+function coErr(msg){const el=document.getElementById('co-err');if(el)el.textContent=msg||'';}
+function coBtnLoad(bid,lid,loading,label){const btn=document.getElementById(bid),lbl=document.getElementById(lid);if(!btn||!lbl)return;btn.disabled=loading;lbl.textContent=loading?'Please wait…':label;}
+
+/* Step 0 — send OTP */
+async function coSendOTP(){
+  coErr('');
+  const cc=(document.getElementById('co-cc')?.value||'+91').trim();
+  const num=(document.getElementById('co-phone')?.value||'').trim();
+  if(!num){coErr('Please enter your mobile number.');return;}
+  if(num.length<6){coErr('Please enter a valid mobile number.');return;}
+  if(typeof window.fbSendOTP!=='function'){coErr('Auth service loading — wait 2 seconds and try again.');return;}
+  const fullPhone=cc+num;
+  verifiedPhone=fullPhone;
+  coBtnLoad('co-send-btn','co-send-lbl',true);
+  const result=await window.fbSendOTP(fullPhone);
+  coBtnLoad('co-send-btn','co-send-lbl',false,'Send OTP →');
+  if(result.success){showToast('OTP sent! Check your SMS.');goCO(1);}
+  else{coErr(result.error||'Failed to send OTP.');}
+}
+
+/* Step 1 — verify OTP */
+async function coVerifyOTP(){
+  coErr('');
+  const code=[0,1,2,3,4,5].map(i=>document.getElementById('ob'+i)?.value||'').join('');
+  if(!/^\d{6}$/.test(code)){coErr('Please enter all 6 digits.');return;}
+  if(typeof window.fbVerifyOTP!=='function'){coErr('Auth service not ready. Refresh page.');return;}
+  coBtnLoad('co-verify-btn','co-verify-lbl',true);
+  const result=await window.fbVerifyOTP(code);
+  coBtnLoad('co-verify-btn','co-verify-lbl',false,'Verify & Continue →');
+  if(result.success){showToast('Phone verified ✓');goCO(2);}
+  else{document.querySelectorAll('.otp-box').forEach(b=>{b.classList.add('error');setTimeout(()=>b.classList.remove('error'),800);});coErr(result.error||'Incorrect OTP.');}
+}
+
+/* Step 1 — resend OTP */
+async function coResendOTP(){
+  if(!verifiedPhone){goCO(0);return;}
+  if(typeof window.fbSendOTP!=='function'){showToast('Service loading. Try again.');return;}
+  coErr('');showToast('Resending OTP…');
+  const result=await window.fbSendOTP(verifiedPhone);
+  if(result.success){showToast('OTP resent!');}else{coErr(result.error||'Could not resend OTP.');}
+}
+
+/* OTP keyboard nav */
+function coOtpKey(e,i){
+  const b=document.getElementById('ob'+i);if(!b)return;
+  b.value=b.value.replace(/\D/g,'').slice(-1);
+  if(b.value&&i<5){const n=document.getElementById('ob'+(i+1));if(n)n.focus();}
+  if(e.key==='Backspace'&&!b.value&&i>0){const p=document.getElementById('ob'+(i-1));if(p)p.focus();}
+  if(e.key==='Enter')coVerifyOTP();
+}
+
+/* OTP paste (auto-fills all 6 boxes) */
+function coOtpPaste(e,i){
+  e.preventDefault();
+  const txt=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
+  txt.split('').forEach((ch,idx)=>{const box=document.getElementById('ob'+(i+idx));if(box)box.value=ch;});
+  const last=document.getElementById('ob'+Math.min(i+txt.length-1,5));if(last)last.focus();
+}
+
+/* Step 2 — address validation */
+function coSubmitAddress(){
+  const fn=document.getElementById('addr-fn')?.value.trim();
+  const a1=document.getElementById('addr-a1')?.value.trim();
+  const city=document.getElementById('addr-city')?.value.trim();
+  const pin=document.getElementById('addr-pin')?.value.trim();
+  if(!fn||!a1||!city||!pin){coErr('Please fill in all required fields.');return;}
+  if(!/^\d{6}$/.test(pin)){coErr('Please enter a valid 6-digit pincode.');return;}
+  goCO(3);
+}
+
+/* Step 3 — finalize */
+function finalizeOrder(total){
+  if(selPay==='razorpay'){
+    document.getElementById('modal-overlay').classList.remove('open');
+    const items=rzpPendingItems&&rzpPendingItems[0]?.p?rzpPendingItems:(cart.length?cart:[{p:curProd||P[0],sz:(curProd||P[0]).sizes[0],qty:1,key:'t'}]);
+    openRzp(total,'Brunati Luxury Fragrance',items.map(i=>({pid:i.p.id,size:i.sz,qty:i.qty})));
+  } else {
+    const items=rzpPendingItems&&rzpPendingItems[0]?.p?rzpPendingItems.map(i=>({pid:i.p.id,size:i.sz,qty:i.qty})):(cart.length?cart.map(c=>({pid:c.p.id,size:c.sz,qty:c.qty})):[{pid:(curProd||P[0]).id,size:(curProd||P[0]).sizes[0],qty:1}]);
+    placeOrderDirect(items,total,'Cash on Delivery');
+  }
+}
+
+function placeOrderDirect(items,total,payMethod){
+  ORDERS.unshift({id:'BRN-2026-00'+(56+Math.floor(Math.random()*99)),date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),items,total,pay:payMethod,status:'processing',trackStep:1,courier:'—',trackId:'Pending',steps:[{label:'Order Placed',date:'Just now',done:true},{label:'Packing',date:'In progress',done:false},{label:'Shipped',date:'Expected soon',done:false},{label:'Delivery',date:'Expected soon',done:false}]});
+  document.getElementById('modal-overlay').classList.remove('open');
+  rzpPendingItems=null;
+  showToast('Order placed successfully! 🎉');
+  setTimeout(()=>{cart=[];updBadge();showOrders();},1200);
+}
+
+/* ORDERS */
+function showOrders(){showPage('page-orders');renderOrders();}
+function filterOrders(f,btn){curOrderFilter=f;document.querySelectorAll('.ofil-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderOrders();}
+function renderOrders(){
+  const list=document.getElementById('orders-list');
+  const filtered=curOrderFilter==='all'?ORDERS:ORDERS.filter(o=>o.status===curOrderFilter);
+  if(!filtered.length){list.innerHTML=`<div class="orders-empty"><span class="oe-icon">📦</span><h3>No orders found</h3><p>You haven't placed any orders in this category yet.</p><button class="prim-btn" style="max-width:200px;margin:0 auto" onclick="goHome()"><span>Shop Now</span></button></div>`;return;}
+  const sm={delivered:{cls:'status-delivered',icon:'✓',label:'Delivered'},shipped:{cls:'status-shipped',icon:'🚚',label:'In Transit'},processing:{cls:'status-processing',icon:'⚙️',label:'Processing'},cancelled:{cls:'status-cancelled',icon:'✕',label:'Cancelled'}};
+  list.innerHTML=filtered.map((o,oi)=>{
+    const s=sm[o.status]||sm.processing;
+    const ih=o.items.map(it=>{const pr=P.find(x=>x.id===it.pid)||P[0];return `<div class="order-item-chip"><div class="order-item-bottle"><img src="${pr.img}" alt="${pr.name}"></div><div class="order-item-info"><div class="oitn">${pr.name}</div><div class="oitd">${it.size}${it.qty>1?` ×${it.qty}`:''} · Extrait de Parfum</div></div></div>`;}).join('');
+    return `<div class="order-card" id="oc${oi}"><div class="order-card-hd"><div><div class="order-id">Order ${o.id}</div><div class="order-date">${o.date}</div></div><div class="order-status ${s.cls}">${s.icon} ${s.label}</div></div><div class="order-card-body"><div class="order-items-row">${ih}</div><div class="order-meta"><div><div class="order-total-lbl">Order Total</div><div class="order-total-val">₹${o.total.toLocaleString('en-IN')}</div><div class="order-pay-method">${o.pay}</div></div><div class="order-actions">${o.status!=='cancelled'?`<button class="oa-btn primary" onclick="toggleTracking(${oi})">Track Order</button>`:''}${o.status==='delivered'?`<button class="oa-btn outline" onclick="reorder(${oi})">Reorder</button>`:''}${o.status==='processing'?`<button class="oa-btn outline" style="color:var(--red);border-color:var(--red)" onclick="cancelOrder(${oi})">Cancel</button>`:''}</div></div><div class="tracking-timeline" id="tl${oi}"><div class="timeline-title">📍 Live Tracking ${o.trackId!=='Pending'?`· AWB: ${o.trackId}`:''} ${o.courier!=='—'?`· ${o.courier}`:''}</div><div class="timeline-steps">${o.steps.map((step,si)=>`<div class="timeline-step"><div class="ts-dot${step.done?' done':si===o.trackStep-1&&!step.done?' active':''}">${step.done?'✓':si===o.trackStep-1&&!step.done?'●':'○'}</div><div class="ts-label"><strong>${step.label}</strong></div><div class="ts-date">${step.date}</div></div>`).join('')}</div></div></div></div>`;
+  }).join('');
+}
+function toggleTracking(oi){document.getElementById('tl'+oi).classList.toggle('open');}
+function reorder(oi){const filtered=curOrderFilter==='all'?ORDERS:ORDERS.filter(o=>o.status===curOrderFilter);const order=filtered[oi];if(!order)return;order.items.forEach(it=>addCart(it.pid,it.size));showToast('Items added to cart!');}
+function cancelOrder(oi){const filtered=curOrderFilter==='all'?ORDERS:ORDERS.filter(o=>o.status===curOrderFilter);const order=filtered[oi];if(!order)return;const idx=ORDERS.indexOf(order);if(idx>-1){ORDERS[idx].status='cancelled';ORDERS[idx].steps=ORDERS[idx].steps.map(s=>({...s,done:false}));}renderOrders();showToast('Order cancelled.');}
+
+/* MENU */
+function openMenu(){document.getElementById('menu-drawer').classList.add('open');}
+function closeMenu(){document.getElementById('menu-drawer').classList.remove('open');}
+
+/* TOAST */
+let tTimer;
+function showToast(msg){const t=document.getElementById('toast');t.innerHTML=`<span style="background:var(--gold2);color:#fff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;flex-shrink:0">✓</span>${msg}`;t.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),2800);}
+
+/* INIT */
+filteredP=getFiltered();if(!filteredP.length)filteredP=P;
+renderColl();updBadge();setTimeout(initReveal,100);
+</script>
+</body>
+</html>
